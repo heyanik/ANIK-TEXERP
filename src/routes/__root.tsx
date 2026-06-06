@@ -10,6 +10,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import logoPng from "../assets/logo.png";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -92,6 +93,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0db8c99d-f69e-4b00-9629-02e3354cf72e/id-preview-b4ed7c59--085fc441-12e7-487a-87b2-df3dd7233dea.lovable.app-1780456401548.png" },
     ],
     links: [
+      {
+        rel: "icon",
+        href: logoPng,
+        type: "image/png",
+      },
       {
         rel: "stylesheet",
         href: appCss,

@@ -2,7 +2,7 @@ import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import logoUrl from "@/assets/logo.png";
 
-export const COMPANY_NAME = "Textile Printing Co.";
+export const COMPANY_NAME = "Company Name";
 
 export async function loadLogoDataUrl(): Promise<string> {
   const res = await fetch(logoUrl);
@@ -30,7 +30,7 @@ export function drawWatermark(doc: jsPDF, logoDataUrl: string) {
     // @ts-ignore
     doc.saveGraphicsState?.();
     // @ts-ignore
-    doc.setGState?.(new (jsPDF as any).GState({ opacity: 0.04 }));
+    doc.setGState?.(new (jsPDF as any).GState({ opacity: 0.01 }));
     doc.addImage(logoDataUrl, "PNG", (w - size) / 2, (h - size) / 2, size, size);
     // @ts-ignore
     doc.restoreGraphicsState?.();
